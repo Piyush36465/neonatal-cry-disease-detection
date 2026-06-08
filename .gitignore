@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+models/*.joblib
+models/*.keras
+.DS_Store
+client/node_modules/
+client/dist/
+*.egg-info/
+.pytest_cache/
+
+# Large third-party audio (fetch with scripts/setup_donateacry_dataset.py)
+data/datasets/donateacry/
+data/.tmp_donateacry_clone/
+data/.tmp_clone_test/

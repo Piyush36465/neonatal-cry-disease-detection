@@ -1,0 +1,51 @@
+Neonatal Cry Disease Detection — repository layout
+==================================================
+Root folder: neonatal-cry-disease-detection/
+
+neonatal-cry-disease-detection/
+├── README.md                 Project overview and run instructions
+├── STRUCTURE.txt             This file (folder map)
+├── requirements.txt          Python dependencies (server + training)
+├── .gitignore
+├── config/
+│   └── env.example           Copy to .env and adjust (optional)
+├── server/                   FastAPI backend (API)
+│   ├── __init__.py
+│   ├── main.py               App entry: /api/health, /api/predict
+│   └── inference.py          Load joblib model, run prediction
+├── ml/                       Training and shared feature code
+│   ├── __init__.py
+│   ├── features.py           MFCC vector extraction (Random Forest)
+│   ├── multimodal_features.py MFCC map (130×13×1) for CNN branch
+│   ├── multimodal_model.py   Keras CNN + physio MLP + fusion
+│   ├── train.py              Train RF → models/cry_classifier.joblib
+│   └── train_multimodal.py   Train Keras multimodal → models/*.keras + bundle joblib
+├── scripts/
+│   └── generate_demo_dataset.py   Synthetic WAVs under data/raw/
+├── data/
+│   ├── datasets/             Optional large corpora (see README.txt)
+│   │   └── donateacry/       Donate-a-Cry WAVs (created by setup script; gitignored)
+│   └── raw/                  One subfolder per class (training audio)
+│       ├── README.txt
+│       ├── healthy/          Class: healthy (.gitkeep if empty)
+│       └── pathological/     Class: pathological
+├── models/                   Trained bundle (cry_classifier.joblib after train)
+│   └── .gitkeep
+└── client/                   React + Vite frontend
+    ├── package.json
+    ├── package-lock.json     Created by npm install
+    ├── vite.config.ts
+    ├── tsconfig.json
+    ├── tsconfig.app.json
+    ├── tsconfig.node.json
+    ├── index.html
+    ├── src/
+    │   ├── main.tsx
+    │   ├── App.tsx
+    │   ├── App.css
+    │   ├── index.css
+    │   └── vite-env.d.ts
+    ├── dist/                 Created by npm run build (production assets)
+    └── node_modules/         Created by npm install (not in git)
+
+Generated locally (not committed): .venv/, models/*.joblib, client/node_modules/, client/dist/
